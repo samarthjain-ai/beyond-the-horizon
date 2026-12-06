@@ -1,0 +1,3013 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-pixel-line: var(--glass-border);
+  --color-pixel-shadow: var(--shadow-tint);
+  --color-glass-border: var(--glass-border);
+  --color-retro-lime: var(--accent);
+  --color-retro-yellow: var(--primary);
+  --color-retro-panel: var(--card);
+  --color-accent-hover: var(--accent-hover);
+  --color-decor: var(--decor);
+  --color-ice: var(--ice-bright);
+  --color-aurora: var(--aurora);
+}
+
+/* ---------- Z-index scale (single source of truth) ---------- */
+:root {
+  --z-content: 10; /* active .portfolio-chapter — above companion (0) */
+  --z-companion: 0; /* skeleton stays behind all chapter content */
+  --z-footer: 20; /* portfolio footer gradient */
+  --z-navbar: 50; /* sticky header */
+  --z-chapter-progress: 55; /* side nav dots */
+  --z-chapter-tools: 56; /* CHAPTERS + ⌘K buttons */
+  --z-chapter-menu: 60; /* Chapters popover */
+  --z-modal: 200; /* ⌘K backdrop, gallery/projects lightbox */
+  --z-cursor: 9999; /* ice cursor */
+  --z-snow-back: 5; /* snow behind page content */
+  --z-snow-front: 12; /* snow in front of content, below navbar */
+}
+
+/* ---------- Dark: Oxford blue night, moonlight text, frost-blue accents ----------
+   Palette: Moonlight #f0ecdd · Frost Blue #8ba3c5 · Steel #495b7d
+            Storm #23354d · Oxford Blue #02122f                              */
+:root {
+  --radius: 1rem;
+
+  --background: #080f24;
+  --deep: #050a19;
+  --foreground: #f1efe6;
+  --card: rgba(17, 29, 54, 0.72);
+  --card-foreground: #f1efe6;
+  --popover: #111d36;
+  --popover-foreground: #f1efe6;
+
+  --primary: #9dbbff;
+  --primary-foreground: #080f24;
+  --primary-soft: #9dbbff;
+  --secondary: #7893d0;
+  --secondary-foreground: #080f24;
+  --muted: rgba(170, 184, 208, 0.08);
+  --muted-foreground: #aab8d0;
+  --accent: #88a8ee;
+  --accent-foreground: #080f24;
+  --accent-hover: #c2d5ff;
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: #ffffff;
+
+  --border: #30415f;
+  --input: #30415f;
+  --ring: #9dbbff;
+
+  --chart-1: #9dbbff;
+  --chart-2: #7893d0;
+  --chart-3: #4a6190;
+  --chart-4: #f1efe6;
+  --chart-5: #aab8d0;
+
+  --glass: rgba(17, 29, 54, 0.62);
+  --glass-strong: rgba(17, 29, 54, 0.85);
+  --glass-border: #3a4d70;
+  --shadow-tint: rgba(0, 0, 0, 0.55);
+  --ice-bright: #f1efe6;
+  --aurora: #7893d0;
+  --decor: rgba(157, 187, 255, 0.3);
+  --text-accent: #b9ceff;
+  --snow: rgba(241, 239, 230, 0.6);
+
+  --sky-top: #111d36;
+  --sky-bottom: #080f24;
+  --ocean-top: #111d36;
+  --ocean-bottom: #080f24;
+  --berg-face: #f1efe6;
+  --berg-side: #aab8d0;
+  --vignette: rgba(0, 0, 0, 0.5);
+  --grid-line: rgba(157, 187, 255, 0.06);
+}
+
+/* ---------- Light: Moonlight paper, Storm text, Steel accents ---------- */
+.light {
+  --background: #f0ecdd;
+  --deep: #e3dec9;
+  --foreground: #23354d;
+  --card: rgba(255, 253, 246, 0.72);
+  --card-foreground: #23354d;
+  --popover: #faf7ec;
+  --popover-foreground: #23354d;
+
+  --primary: #495b7d;
+  --primary-foreground: #f0ecdd;
+  --primary-soft: #495b7d;
+  --secondary: #23354d;
+  --secondary-foreground: #f0ecdd;
+  --muted: rgba(35, 53, 77, 0.06);
+  --muted-foreground: #4a5a73;
+  --accent: #8ba3c5;
+  --accent-foreground: #02122f;
+  --accent-hover: #23354d;
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(35, 53, 77, 0.14);
+  --input: rgba(35, 53, 77, 0.16);
+  --ring: #495b7d;
+
+  --chart-1: #495b7d;
+  --chart-2: #8ba3c5;
+  --chart-3: #23354d;
+  --chart-4: #6d86ab;
+  --chart-5: #02122f;
+
+  --glass: rgba(255, 255, 255, 0.65);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(35, 53, 77, 0.16);
+  --shadow-tint: rgba(35, 53, 77, 0.18);
+  --ice-bright: #8ba3c5;
+  --aurora: #23354d;
+  --decor: rgba(73, 91, 125, 0.2);
+  --text-accent: #495b7d;
+  --snow: rgba(139, 163, 197, 0.95);
+
+  --sky-top: #faf7ec;
+  --sky-bottom: #e3dec9;
+  --ocean-top: #e3dec9;
+  --ocean-bottom: #c9cfdc;
+  --berg-face: #faf7ec;
+  --berg-side: #c9cfdc;
+  --vignette: rgba(35, 53, 77, 0.08);
+  --grid-line: rgba(73, 91, 125, 0.1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html.portfolio-viewport-lock,
+  body.portfolio-viewport-lock {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 600ms ease,
+      color 600ms ease;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 45%, transparent);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Glass surfaces ---------- */
+
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 18px 40px -24px var(--shadow-tint);
+  border-radius: 1.25rem;
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease,
+    background 300ms ease;
+  &:hover {
+    border-color: color-mix(in oklab, var(--primary) 55%, transparent);
+    box-shadow:
+      0 24px 60px -28px var(--shadow-tint),
+      0 0 32px -8px color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+}
+
+@utility glass-strong {
+  background: var(--glass-strong);
+  backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+}
+
+@utility pixel-panel {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 18px 40px -24px var(--shadow-tint);
+  border-radius: 1.25rem;
+}
+
+/* Buttons (names kept for compatibility) */
+@utility pixel-btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  transition:
+    transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 250ms ease,
+    border-color 250ms ease,
+    background 250ms ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--primary) 60%, transparent);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@utility btn-gradient {
+  background-image: linear-gradient(120deg, var(--primary), var(--accent) 55%, var(--secondary));
+  color: var(--primary-foreground);
+  border-color: transparent;
+  box-shadow: 0 16px 40px -18px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+@utility neon-text {
+  color: var(--text-accent);
+  text-shadow: 0 0 24px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+@utility aurora-glow {
+  background: radial-gradient(
+    circle at 32% 28%,
+    color-mix(in oklab, var(--ice-bright) 70%, transparent) 0%,
+    color-mix(in oklab, var(--primary) 40%, transparent) 35%,
+    color-mix(in oklab, var(--aurora) 35%, transparent) 65%,
+    transparent 78%
+  );
+}
+
+@utility aurora-badge {
+  background: radial-gradient(
+    circle at 28% 22%,
+    var(--ice-bright) 0%,
+    var(--primary) 45%,
+    var(--aurora) 100%
+  );
+  color: #02122f;
+}
+
+@utility glow-ring {
+  border: 1px solid color-mix(in oklab, var(--primary) 50%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ice-bright) 18%, transparent),
+    0 0 40px -10px color-mix(in oklab, var(--primary) 55%, transparent);
+  border-radius: 999px;
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--ice-bright), var(--primary) 50%, var(--aurora));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* F1: darker steel-to-oxford gradient that maintains WCAG AA on the light moonlight background */
+.light .text-gradient {
+  background-image: linear-gradient(100deg, #02122f, #23354d 50%, #495b7d);
+}
+
+@utility pixel-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+@utility scanlines {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0%, transparent 40%, var(--vignette) 100%);
+  }
+}
+
+@utility container-wide {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+/* ── About: scroll-driven cinematic scene ─────────────────────────────────
+   A tall track holds one sticky stage. Scroll position drives the timeline.  */
+.about-film {
+  --film-header: clamp(6.25rem, 13vh, 8.5rem);
+  --film-footer: 3.25rem;
+  position: relative;
+  width: 100%;
+  height: calc(520svh + var(--film-extra, 0) * 45svh);
+}
+
+.about-film__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.about-film__frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2.5vh, 1.75rem);
+  padding-top: var(--film-header);
+  padding-bottom: var(--film-footer);
+}
+
+.about-film__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  transform-origin: top center;
+}
+
+.about-film__eyebrow {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--pixel-line);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.about-film__title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.28em;
+  font-size: clamp(1.15rem, min(2.8vw, 4.6vh), 2.25rem);
+  line-height: 1.25;
+}
+
+.film-mask {
+  display: block;
+  overflow: hidden;
+  /* Room for descenders and glyph shadows inside the mask. */
+  padding-block: 0.08em;
+}
+
+.film-mask__inner {
+  display: block;
+  will-change: transform, clip-path;
+}
+
+.about-film__body {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+
+.film-poster {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  container-type: size;
+}
+
+.film-poster__rig {
+  width: min(100cqw, 80cqh);
+  aspect-ratio: 4 / 5;
+  filter: drop-shadow(0 28px 40px rgb(2 8 28 / 55%));
+}
+
+.film-poster__mask,
+.film-poster__cut,
+.film-poster__zoom {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.film-poster__cut {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--popover);
+}
+
+.film-poster__zoom {
+  transform-origin: 50% 35%;
+}
+
+.film-poster__shade,
+.film-poster__slash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.film-poster__shade {
+  background: linear-gradient(160deg, transparent 30%, #081235 100%);
+}
+
+.film-poster__slash {
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgb(190 215 255 / 55%), transparent);
+  mix-blend-mode: soft-light;
+}
+
+.about-film__shots {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  perspective: 1000px;
+}
+
+.film-shot {
+  display: flex;
+  min-height: 0;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.film-shot__inner {
+  flex-shrink: 0;
+  transform-origin: center left;
+}
+
+.film-bio {
+  font-size: clamp(1.05rem, min(2vw, 3.2vh), 1.6rem);
+  line-height: 1.6;
+  text-shadow: 0 2px 18px var(--background);
+}
+
+.film-bio__block + .film-bio__block {
+  margin-top: 0.7em;
+}
+
+.film-cards {
+  display: grid;
+  gap: clamp(0.6rem, 2vh, 1.1rem);
+}
+
+.film-card {
+  padding: clamp(0.8rem, 2.6vh, 1.5rem) 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 40%, var(--glass-border));
+  border-radius: 18px;
+  background: linear-gradient(
+    120deg,
+    color-mix(in oklab, var(--popover) 88%, var(--primary)),
+    color-mix(in oklab, var(--popover) 80%, transparent)
+  );
+  transform-style: preserve-3d;
+}
+
+.film-card:nth-child(2) {
+  margin-inline: 1.25rem 0;
+}
+
+.film-card:nth-child(3) {
+  margin-inline: 2.5rem 0;
+}
+
+.film-card__label {
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.film-card__value {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3.4vh, 1.6rem);
+  font-weight: 600;
+}
+
+.film-skills__title {
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.film-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  perspective: 700px;
+}
+
+.film-pill {
+  display: block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--popover) 82%, transparent);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.about-film__rail {
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+
+.about-film__rail > div {
+  height: 100%;
+  background: var(--primary);
+  transform-origin: left;
+}
+
+.film-atmosphere,
+.film-foreground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.film-atmosphere {
+  z-index: 0;
+}
+
+.film-foreground {
+  z-index: 2;
+}
+
+.film-atmosphere > div {
+  position: absolute;
+}
+
+.film-atmosphere__cool {
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 50%, rgb(105 145 255 / 24%), transparent 52%);
+}
+
+.film-atmosphere__warm {
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 105%, rgb(255 145 105 / 30%), transparent 58%);
+}
+
+.film-atmosphere__sweep {
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 34%;
+  background: radial-gradient(closest-side, rgb(185 208 255 / 24%), transparent);
+  rotate: 12deg;
+}
+
+.film-foreground__motes {
+  position: absolute;
+  inset: -20% 0 -90%;
+}
+
+.film-foreground__motes--far {
+  background-image: radial-gradient(circle, rgb(215 230 255 / 55%) 0 1.5px, transparent 2.5px);
+  background-position: 40px 70px;
+  background-size: 311px 263px;
+}
+
+.film-foreground__motes--near {
+  background-image: radial-gradient(circle, rgb(255 218 185 / 45%) 0 3px, transparent 7px);
+  background-position: 190px 20px;
+  background-size: 577px 419px;
+}
+
+/* Cinematic camera: the artwork moves slowly closer as --journey grows (Home → Closing).
+   --cam / --cam-zoom / --cam-origin are defined on .forest-scenes; the van overlay uses the same
+   values so lights stay on the van. Reverses with the scroll, never zooms back out at the end. */
+.forest-scenes .forest-scene-layer {
+  transform-origin: var(--cam-origin);
+  translate: calc(var(--drift, 0) * var(--cam-shift-x)) calc(var(--cam) * -1.2vh);
+  scale: calc(1 + var(--cam) * var(--cam-zoom));
+  /* The short ease smooths fast scrolling and chapter jumps; opacity keeps its own timing. */
+  transition:
+    opacity 850ms var(--ease-in-out),
+    scale 900ms var(--ease-out),
+    translate 900ms var(--ease-out);
+  will-change: opacity, scale, translate;
+}
+
+.arctic-particles {
+  translate: 0 calc(var(--film-p, 0) * -7vh);
+}
+
+.portfolio-chapter[data-chapter="about"] {
+  padding: 0;
+  overscroll-behavior: contain;
+}
+
+/* Leaving About: the next chapter wipes up out of the closing horizon light. */
+body[data-previous-chapter="about"] .portfolio-chapter.is-active {
+  animation: about-handoff 720ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes about-handoff {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translate3d(0, 48px, 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .about-film {
+    --film-header: 5.75rem;
+    --film-footer: 1.25rem;
+    height: calc(440svh + var(--film-extra, 0) * 38svh);
+  }
+
+  .about-film__title {
+    font-size: clamp(0.95rem, 4.6vw, 1.5rem);
+  }
+
+  .about-film__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .film-shot {
+    justify-content: flex-start;
+  }
+
+  .film-shot__inner {
+    transform-origin: top center;
+  }
+
+  .film-bio {
+    font-size: clamp(0.92rem, 4vw, 1.15rem);
+    line-height: 1.55;
+  }
+
+  .film-card:nth-child(n) {
+    margin: 0;
+    padding-block: 0.65rem;
+  }
+
+  .film-pill {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .film-skills {
+    gap: 0.4rem;
+  }
+}
+
+/* Static version: everything visible in normal document flow. */
+.about-film.about-film--still {
+  height: auto;
+}
+
+.about-film--still .about-film__stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+
+.about-film--still .about-film__frame {
+  height: auto;
+  padding-bottom: 7rem;
+}
+
+.about-film--still .about-film__body {
+  flex: none;
+  grid-template-rows: auto;
+  align-items: start;
+}
+
+.about-film--still .film-poster {
+  container-type: normal;
+}
+
+.about-film--still .film-poster__rig {
+  width: min(100%, 26rem);
+}
+
+.about-film--still .about-film__shots {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (max-width: 899px) {
+  .about-film--still .about-film__body {
+    grid-template-rows: auto auto;
+  }
+}
+
+/* ---------- Homepage chapter navigation ---------- */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-micro: 180ms;
+  --dur-fast: 280ms;
+  --dur-base: 500ms;
+}
+.portfolio-scroll {
+  --portfolio-header-safe: clamp(7rem, 13vh, 9rem);
+  --portfolio-footer-safe: 7rem;
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.portfolio-home {
+  position: relative;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.portfolio-chapter {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  min-height: 100%;
+  display: flex;
+  align-items: flex-start;
+  padding-top: var(--portfolio-header-safe);
+  padding-bottom: var(--portfolio-footer-safe);
+  scroll-margin-top: var(--portfolio-header-safe);
+  scroll-padding-top: var(--portfolio-header-safe);
+  scroll-padding-bottom: var(--portfolio-footer-safe);
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: none;
+  filter: none;
+  transition: none;
+  will-change: opacity;
+}
+
+.portfolio-chapter[data-chapter="home"] {
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
+  scroll-padding: 0;
+}
+
+.portfolio-chapter.is-active {
+  z-index: var(--z-content);
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+  animation: chapter-in 360ms var(--ease-out) 140ms backwards;
+}
+
+.portfolio-chapter:not(.is-active) {
+  transition: opacity 140ms var(--ease-in-out);
+}
+
+@keyframes chapter-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.portfolio-home > footer {
+  position: fixed;
+  z-index: var(--z-footer);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin-top: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--background) 88%, transparent),
+    transparent
+  );
+}
+
+.portfolio-home > footer .container-wide {
+  min-height: 2.35rem;
+  padding-block: 0.35rem;
+  opacity: 0.72;
+  justify-content: center;
+  flex-direction: row;
+  gap: 0.75rem;
+}
+
+.portfolio-home > footer .container-wide > div:first-child,
+.portfolio-home > footer .container-wide > div:nth-child(2) {
+  display: none;
+}
+
+.portfolio-home > footer a {
+  pointer-events: auto;
+}
+
+.portfolio-chapter > section {
+  width: 100%;
+  /* C2: ensure section headings are not hidden behind the sticky header on mobile scroll */
+  scroll-margin-top: var(--portfolio-header-safe);
+}
+
+/* C2: also cover nested section elements that have IDs used as anchor targets */
+.portfolio-chapter section[id] {
+  scroll-margin-top: var(--portfolio-header-safe);
+}
+
+.hero-card-deck {
+  width: min(100%, 30rem);
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.hero-card-deck__eyebrow {
+  color: var(--muted-foreground);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero-card-deck__stage {
+  position: relative;
+  height: 20rem;
+  margin-top: 1rem;
+  perspective: 1000px;
+}
+
+.hero-card-deck__loading-card {
+  display: flex;
+  width: min(17rem, 100%);
+  height: 13.5rem;
+  margin: 1rem auto 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.2rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.15rem;
+  background: var(--glass);
+  box-shadow: 0 22px 55px -30px var(--shadow-tint);
+}
+
+.hero-card-deck__loading-line {
+  height: 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--muted-foreground) 24%, transparent);
+  animation: card-loading-pulse 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes card-loading-pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+
+.hero-card {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 1.5rem);
+  display: flex;
+  width: 17rem;
+  height: 13.5rem;
+  margin-top: -6.75rem;
+  margin-left: -8.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.2rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--glass-border));
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      color-mix(in oklab, var(--primary) 20%, transparent),
+      transparent 56%
+    ),
+    color-mix(in oklab, var(--popover) 92%, #010a1e);
+  box-shadow:
+    0 22px 55px -30px rgb(0 0 0 / 85%),
+    inset 0 1px 0 rgb(255 255 255 / 8%);
+  color: var(--foreground);
+  text-align: left;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+/* F1: softer shadow in light mode (the dark-mode 85% black shadow looks heavy on moonlight) */
+.light .hero-card {
+  border-color: color-mix(in oklab, var(--primary) 40%, #fff);
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      color-mix(in oklab, var(--primary) 14%, transparent),
+      transparent 56%
+    ),
+    #faf7ec;
+  box-shadow:
+    0 12px 38px -18px rgb(35 53 77 / 28%),
+    inset 0 1px 0 rgb(255 255 255 / 92%);
+  color: #23354d;
+}
+
+.hero-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+}
+
+.hero-card--ice {
+  border-color: color-mix(in oklab, var(--ice-bright) 30%, var(--glass-border));
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      color-mix(in oklab, var(--ice-bright) 15%, transparent),
+      transparent 56%
+    ),
+    color-mix(in oklab, var(--popover) 92%, #010a1e);
+}
+
+.light .hero-card--ice {
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      color-mix(in oklab, var(--ice-bright) 20%, transparent),
+      transparent 56%
+    ),
+    #faf7ec;
+}
+
+.hero-card--violet {
+  border-color: color-mix(in oklab, var(--aurora) 30%, var(--glass-border));
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      color-mix(in oklab, var(--aurora) 22%, transparent),
+      transparent 56%
+    ),
+    color-mix(in oklab, var(--popover) 92%, #0a1630);
+}
+
+.light .hero-card--violet {
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      color-mix(in oklab, var(--aurora) 16%, transparent),
+      transparent 56%
+    ),
+    #faf7ec;
+}
+
+.hero-card__topline,
+.hero-card__bottomline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-card__topline svg {
+  color: var(--primary);
+}
+
+.hero-card__content {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.hero-card__title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  /* B1: prevent back-card titles from spilling outside the card bounds */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-card__detail {
+  max-width: 16rem;
+  color: var(--muted-foreground);
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.light .hero-card__detail,
+.light .hero-card__topline,
+.light .hero-card__bottomline {
+  color: #4a5a73;
+}
+
+.hero-card__bottomline {
+  color: var(--primary);
+  font-size: 0.57rem;
+}
+
+.hero-card-deck__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--primary);
+  font-size: 0.75rem;
+  transition: gap 180ms ease;
+}
+
+.hero-card-deck__link:hover {
+  gap: 0.7rem;
+}
+
+.portfolio-global-companion {
+  display: none;
+}
+
+header nav.glass {
+  background: color-mix(in oklab, var(--popover) 78%, transparent);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: 0 10px 30px -20px var(--shadow-tint);
+}
+
+/* C1: in light mode the glass bg is only 65% opaque — force 96% so content doesn't bleed */
+.light header nav.glass {
+  background: color-mix(in oklab, var(--background) 96%, transparent);
+}
+
+.profile-companion__drag-target {
+  position: absolute;
+  top: calc(var(--rope-length, 208px) - 1.25rem);
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 11rem;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.profile-companion__drag-target:focus-visible {
+  outline: 2px dashed var(--primary);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+.profile-companion__drag-target.is-dragging {
+  cursor: grabbing;
+}
+
+@keyframes companion-fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .portfolio-global-companion {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    z-index: calc(var(--z-content) + 1);
+    display: block;
+    pointer-events: none;
+    /* Soft fade-in on mount to avoid a pop-in on first render. */
+    animation: companion-fadein 0.4s 0.05s ease both;
+  }
+
+  /* Issue 2: fade skeleton to near-invisible on every chapter except home.
+     body[data-active-chapter] is set by index.tsx on every chapter change. */
+  body[data-active-chapter]:not([data-active-chapter="home"]) .portfolio-global-companion {
+    opacity: 0.24;
+    pointer-events: none;
+    transition: opacity 400ms ease;
+  }
+
+  body[data-active-chapter="home"] .portfolio-global-companion {
+    opacity: 1;
+    transition: opacity 400ms ease;
+  }
+}
+
+/* Keep labels and dots clear of the enlarged character at desktop widths. */
+@media (min-width: 1025px) {
+  .chapter-progress {
+    right: 0.25rem;
+  }
+
+  .chapter-progress__item strong {
+    max-width: 4rem;
+  }
+
+}
+
+@media (max-width: 1024px) {
+}
+
+@media (max-width: 767px) {
+  .portfolio-scroll {
+    --portfolio-footer-safe: 3.5rem;
+  }
+
+  html.portfolio-viewport-lock,
+  body.portfolio-viewport-lock {
+    overflow: auto;
+    height: auto;
+  }
+
+  .portfolio-home {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .portfolio-scroll {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .portfolio-chapter,
+  .portfolio-chapter.is-active {
+    position: relative;
+    inset: auto;
+    min-height: 100svh;
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    filter: none;
+    overflow: visible;
+    padding-top: var(--portfolio-header-safe);
+    padding-bottom: 5rem;
+    padding-right: 1.25rem;
+  }
+
+  .portfolio-chapter[data-chapter="home"] {
+    min-height: 100svh;
+    padding-top: 7rem;
+    padding-bottom: 4rem;
+    padding-right: 1.25rem;
+  }
+
+  .portfolio-home > footer {
+    position: relative;
+  }
+
+  .chapter-progress,
+  .chapter-tools {
+    display: none;
+  }
+
+  .container-wide {
+    padding-inline: 1rem;
+  }
+}
+
+/* ── Chapter dot navigation ────────────────────────────────────────────────
+   Dots live at the viewport's right edge, well outside the 1280px container.
+   On a 1366px screen the container ends at (1366-1280)/2 = 43px from each edge;
+   the dots at right: 1rem (16px) are always in the margin, never on a card.
+   On very narrow screens (≤ 1024px) the dot column is hidden entirely.        */
+@media (max-width: 1024px) {
+  .chapter-progress,
+  .chapter-tools {
+    display: none;
+  }
+}
+
+.chapter-progress {
+  position: fixed;
+  z-index: var(--z-chapter-progress);
+  right: 1rem;
+  top: 50%;
+  display: none !important;
+  gap: 0.55rem;
+  transform: translateY(-50%);
+}
+
+.chapter-progress__line {
+  display: none;
+}
+
+.chapter-progress__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.chapter-progress__item span {
+  order: 2;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 1px solid var(--muted-foreground);
+  border-radius: 999px;
+  background: var(--background);
+  font-size: 0;
+}
+
+/* F1: stronger nav-dot border in light mode so they're visible on the light background */
+.light .chapter-progress__item span {
+  border-color: color-mix(in oklab, var(--foreground) 72%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--background) 88%, transparent);
+}
+
+.chapter-progress__item strong {
+  opacity: 0;
+  /* Slide in from the right, toward the dot; cap width so it can't reach any card */
+  max-width: 5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(0.4rem);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.light .chapter-progress__item strong {
+  padding: 0.25rem 0.45rem;
+  border-radius: 0.35rem;
+  background: color-mix(in oklab, var(--background) 96%, transparent);
+  color: var(--foreground);
+  text-shadow: 0 1px 1px var(--background);
+}
+
+.chapter-progress__item:hover,
+.chapter-progress__item.is-active {
+  color: var(--primary);
+}
+
+.chapter-progress__item.is-active {
+  transform: translateX(-0.2rem);
+}
+
+.chapter-progress__item.is-active span {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+.chapter-progress__item:hover strong,
+.chapter-progress__item.is-active strong {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.chapter-tools {
+  position: fixed;
+  z-index: var(--z-chapter-tools);
+  right: 1.25rem;
+  bottom: 3rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chapter-tool-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--background) 78%, transparent);
+  color: var(--muted-foreground);
+  backdrop-filter: blur(14px);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.chapter-tool-button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* F1: higher-contrast CHAPTERS / ⌘K buttons in light mode */
+.light .chapter-tool-button {
+  border-color: color-mix(in oklab, var(--foreground) 38%, transparent);
+  background: color-mix(in oklab, var(--background) 94%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 4px 18px rgb(35 53 77 / 22%);
+}
+
+.light .chapter-progress__item {
+  color: color-mix(in oklab, var(--foreground) 72%, transparent);
+}
+
+.light .chapter-progress__item:hover,
+.light .chapter-progress__item.is-active {
+  color: #23354d;
+}
+
+.chapter-menu {
+  position: fixed;
+  z-index: var(--z-chapter-menu);
+  right: 1.25rem;
+  bottom: 4.25rem;
+  display: grid;
+  min-width: 13rem;
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--popover) 98%, transparent);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px -24px var(--shadow-tint);
+}
+
+.admin-tab-scroll {
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 1rem,
+    #000 calc(100% - 1.75rem),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 1rem,
+    #000 calc(100% - 1.75rem),
+    transparent
+  );
+}
+
+.admin-tab-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-editor-panel {
+  align-content: start;
+}
+
+/* H5: force single column for all multi-column grids inside the panel */
+.section-panel-content [class*="sm:grid-cols-2"],
+.section-panel-content [class*="md:grid-cols-2"],
+.section-panel-content [class*="lg:grid-cols-2"],
+.section-panel-content [class*="lg:grid-cols-3"] {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* H5: fix category pill contrast inside the dark panel
+   (light text on a deep steel-blue at full-opacity for readability) */
+.section-panel-content [class*="bg-accent/40"] {
+  background-color: color-mix(in oklab, var(--accent) 60%, #010a1e);
+  color: #f0ecdd;
+}
+
+/* H5: also fix tag chips with border-glass-border / text-muted-foreground
+   — they inherit the panel's foreground so already light; just ensure border is visible */
+.section-panel-content [class*="border-glass-border"] {
+  border-color: rgb(255 255 255 / 22%);
+}
+
+.chapter-menu button,
+.command-panel__actions button,
+.command-panel__actions a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.65rem;
+  color: var(--muted-foreground);
+  text-align: left;
+  font-size: 0.78rem;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.chapter-menu button span {
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+}
+
+.chapter-menu button:hover,
+.command-panel__actions button:hover,
+.command-panel__actions a:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.command-backdrop {
+  position: fixed;
+  z-index: var(--z-modal);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(8px);
+}
+
+.command-panel {
+  width: min(100%, 32rem);
+  max-height: calc(100dvh - 2rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.1rem;
+  background: var(--popover);
+  box-shadow: 0 30px 90px -25px #000;
+}
+
+.light .command-backdrop {
+  background: rgb(35 53 77 / 56%);
+}
+
+.light .command-panel {
+  border-color: rgb(35 53 77 / 24%);
+  box-shadow: 0 30px 90px -25px rgb(35 53 77 / 48%);
+}
+
+.command-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--glass-border);
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.command-panel__header button {
+  margin-left: auto;
+  color: var(--muted-foreground);
+}
+
+/* G2: flex:1 + min-height:0 allows the actions container to actually scroll when
+   the panel is taller than the viewport and overflow:hidden is on the parent */
+.command-panel__actions {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.tech-orbit-ring--inner {
+  --orbit-radius: clamp(4rem, 15vw, 8rem);
+}
+
+.tech-orbit-ring--outer {
+  --orbit-radius: clamp(10rem, 30vw, 14rem);
+}
+
+@media (max-width: 767px) {
+  .tech-orbit-stage {
+    display: none;
+  }
+}
+
+.command-panel__actions button,
+.command-panel__actions a,
+.command-panel__resume {
+  min-height: 2.75rem;
+}
+
+.light .command-panel__resume {
+  color: var(--foreground);
+}
+
+.command-panel__resume {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.65rem;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+}
+
+.command-panel__hint {
+  flex: none;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--glass-border);
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+}
+
+@media (max-width: 640px) {
+  .chapter-progress {
+    /* On small screens the companion is hidden — revert to edge position */
+    right: 0.7rem;
+  }
+
+  @media (max-width: 767px) {
+    .portfolio-chapter {
+      padding-bottom: var(--portfolio-footer-safe);
+    }
+  }
+
+  .chapter-progress__item strong {
+    display: none;
+  }
+
+  .chapter-tools {
+    right: 0.7rem;
+    bottom: max(3rem, calc(env(safe-area-inset-bottom) + 2.4rem));
+  }
+
+  .chapter-menu {
+    right: 0.7rem;
+    bottom: 3.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .portfolio-home {
+    /* clip, not hidden: hidden creates a scroll container and breaks sticky. */
+    overflow-x: clip;
+  }
+
+  .chapter-progress,
+  .chapter-tools {
+    display: none;
+  }
+
+  .portfolio-global-companion {
+    display: none !important;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-scroll {
+    scroll-snap-type: none;
+  }
+
+  .portfolio-chapter,
+  .portfolio-chapter.is-active,
+  .portfolio-chapter:not(.is-active) {
+    transition: none;
+    animation: none;
+  }
+
+  .chapter-progress__item,
+  .chapter-tool-button,
+  .chapter-progress__item strong {
+    transition: none;
+  }
+}
+
+@utility cyber-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes blink-block {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orbit-slow-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, 0, 0) scaleY(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(4%, 2%, 0) scaleY(1.15);
+    opacity: 0.85;
+  }
+}
+@keyframes ripple-out {
+  from {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@utility animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+@utility animate-aurora {
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+@utility animate-orbit {
+  animation: orbit-slow 48s linear infinite;
+}
+@utility animate-orbit-reverse {
+  animation: orbit-slow-reverse 70s linear infinite;
+}
+@utility animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@utility animate-blink {
+  animation: blink-block 1s steps(1, end) infinite;
+}
+@utility animate-float-y {
+  animation: float-y 7s ease-in-out infinite;
+}
+@utility animate-spin-slow {
+  animation: spin-slow 32s linear infinite;
+}
+@utility hover-wiggle {
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Cursor companion */
+.ice-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (pointer: fine) {
+  html.ice-cursor-on,
+  html.ice-cursor-on * {
+    cursor: none !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--primary) 45%, transparent);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-env="day"] {
+  --background: #0e1727;
+  --deep: #0a111d;
+  --foreground: #f3efe4;
+  --card: rgba(18, 28, 46, 0.72);
+  --popover: #141e31;
+  --primary: #f0c27a;
+  --primary-foreground: #1b1206;
+  --primary-soft: #f0c27a;
+  --secondary: #9fb4d6;
+  --secondary-foreground: #0e1727;
+  --muted-foreground: #b4bfd2;
+  --accent: #e3a95c;
+  --accent-foreground: #1b1206;
+  --accent-hover: #ffd9a0;
+  --border: #3a4660;
+  --input: #3a4660;
+  --ring: #f0c27a;
+  --chart-1: #f0c27a;
+  --chart-2: #9fb4d6;
+  --chart-3: #e3a95c;
+  --chart-4: #f3efe4;
+  --chart-5: #b4bfd2;
+  --glass: rgba(14, 22, 38, 0.66);
+  --glass-strong: rgba(14, 22, 38, 0.86);
+  --glass-border: #4a5570;
+  --ice-bright: #ffe3b0;
+  --aurora: #8da4c9;
+  --decor: rgba(240, 194, 122, 0.3);
+  --text-accent: #ffd9a0;
+}
+
+html {
+  background-color: var(--background);
+  transition: background-color 700ms var(--ease-in-out);
+}
+
+html body,
+html .portfolio-home {
+  background-color: transparent;
+}
+
+.forest-scenes {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--background);
+  --scene-x: 0px;
+  --scene-y: 0px;
+}
+
+.forest-scenes::before,
+.forest-scenes::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.forest-scenes::before {
+  background:
+    radial-gradient(ellipse at 72% 18%, rgb(160 190 255 / 12%), transparent 32%),
+    linear-gradient(115deg, transparent 40%, rgb(190 210 255 / 5%) 52%, transparent 66%);
+  transform: translate3d(var(--scene-x), var(--scene-y), 0) scale(1.04);
+  animation: ambient-breathe 14s ease-in-out infinite alternate;
+}
+
+.forest-scenes::after {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(130 155 210 / 3%) 62%,
+    rgb(255 190 120 / 5%) 100%
+  );
+  animation: haze-drift 22s ease-in-out infinite alternate;
+}
+
+.forest-scene-layer {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 52%;
+  opacity: 0;
+  transition: opacity 850ms var(--ease-in-out);
+  will-change: opacity;
+  transform: translate3d(var(--scene-x), var(--scene-y), 0) scale(1.025);
+}
+
+.forest-scenes[data-env="day"] .forest-scene-day,
+.forest-scenes[data-env="night"] .forest-scene-night {
+  opacity: 1;
+}
+
+.arctic-particles {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.shooting-star {
+  position: absolute;
+  z-index: 2;
+  --shooting-star-y: 105px;
+  width: clamp(95px, 12vw, 170px);
+  height: 1.5px;
+  border-radius: 999px;
+  transform-origin: center;
+  animation-duration: 1.45s;
+  animation-timing-function: cubic-bezier(0.18, 0.7, 0.36, 1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.hero-section {
+  isolation: isolate;
+}
+
+.hero-section .pixel-title {
+  text-wrap: balance;
+  text-shadow: 0 0 32px color-mix(in oklab, var(--primary) 14%, transparent);
+}
+
+.hero-section .pixel-btn,
+.hero-section .glass {
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+.hero-section .pixel-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px color-mix(in oklab, var(--primary) 16%, transparent);
+}
+
+.shooting-star[data-direction="ltr"] {
+  --shooting-star-x: 165px;
+  animation-name: shooting-star-right;
+}
+
+.shooting-star[data-direction="rtl"] {
+  --shooting-star-x: -165px;
+  animation-name: shooting-star-left;
+}
+
+.forest-scenes[data-env="night"] .shooting-star {
+  background: linear-gradient(90deg, transparent, rgba(174, 211, 255, 0.62), #f4f8ff);
+  box-shadow: 0 0 7px rgba(170, 207, 255, 0.65);
+}
+
+.forest-scenes[data-env="day"] .shooting-star {
+  background: linear-gradient(90deg, transparent, rgba(255, 235, 190, 0.58), #fff5dc);
+  box-shadow: 0 0 6px rgba(255, 230, 177, 0.52);
+}
+
+@keyframes shooting-star-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(32deg) scaleX(0.35);
+  }
+  18% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--shooting-star-x), var(--shooting-star-y), 0) rotate(32deg)
+      scaleX(1);
+  }
+}
+
+@keyframes shooting-star-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0.35);
+  }
+  18% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--shooting-star-x), var(--shooting-star-y), 0) rotate(-32deg)
+      scaleX(1);
+  }
+}
+
+@keyframes ambient-breathe {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(-3px, -1px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(4px, 2px, 0) scale(1.065);
+  }
+}
+
+@keyframes haze-drift {
+  0% {
+    transform: translate3d(-2%, 0, 0);
+  }
+  100% {
+    transform: translate3d(3%, -1%, 0);
+  }
+}
+
+html.motion-paused *,
+html.motion-paused *::before,
+html.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 767px) {
+  .forest-scene-layer {
+    background-position: 72% center;
+  }
+
+  .shooting-star {
+    width: clamp(80px, 28vw, 120px);
+    --shooting-star-y: 70px;
+  }
+
+  .shooting-star[data-direction="ltr"] {
+    --shooting-star-x: 105px;
+  }
+
+  .shooting-star[data-direction="rtl"] {
+    --shooting-star-x: -105px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forest-scene-layer {
+    transition: none;
+    transform: none;
+  }
+
+  .forest-scenes::before,
+  .forest-scenes::after {
+    animation: none;
+  }
+
+  .shooting-star {
+    display: none;
+    animation: none;
+  }
+
+  html {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .portfolio-home .portfolio-chapter[data-chapter="about"] {
+    padding: 0;
+  }
+}
+
+/* ── About: soft shade behind text so it stays readable on both skies ─────── */
+.about-film {
+  --film-shade: 52%;
+}
+
+.portfolio-home:has(.forest-scenes[data-env="day"]) .about-film {
+  --film-shade: 0%;
+}
+
+/* Daytime About: no blue/dark tint over the scene; text keeps its own shadow. */
+.portfolio-home:has(.forest-scenes[data-env="day"]) .film-atmosphere__cool {
+  display: none;
+}
+
+.about-film__header,
+.about-film__shots {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-film__header::before,
+.about-film__shots::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(4 14 40 / var(--film-shade)) 0%,
+    rgb(4 14 40 / calc(var(--film-shade) * 0.82)) 58%,
+    transparent 100%
+  );
+}
+
+.about-film__header::before {
+  inset: -45% 6%;
+}
+
+.about-film__shots::before {
+  inset: -12% -22%;
+}
+
+.portfolio-home:has(.forest-scenes[data-env="day"])
+  .about-film
+  :is(.about-film__title, .film-bio, .film-skills__title) {
+  color: #fff;
+  text-shadow:
+    0 1px 3px rgb(2 10 32 / 90%),
+    0 0 20px rgb(2 10 32 / 70%),
+    0 0 42px rgb(2 10 32 / 40%);
+}
+
+@media (max-width: 899px) {
+  .about-film__shots::before {
+    inset: -10% -35% -6%;
+  }
+
+  .about-film__header::before {
+    inset: -40% -8%;
+  }
+}
+
+
+/* Daytime hero readability: no shade behind the text. A tight dark edge hugs the letters
+   (like a thin outline) so the cream text stays legible on the bright clouds. */
+html[data-env="day"] .hero-section :is(h1, p, .glass, .neon-text) {
+  text-shadow:
+    0 0 1px rgb(6 14 34 / 90%),
+    0 1px 2px rgb(6 14 34 / 80%),
+    0 2px 6px rgb(6 14 34 / 55%);
+}
+
+html[data-env="day"] .hero-section p {
+  color: color-mix(in oklab, var(--foreground) 94%, transparent);
+  font-weight: 500;
+}
+
+/* The gold role line is the faintest on clouds: slightly deeper amber. */
+html[data-env="day"] .hero-section .neon-text {
+  color: #ffd486;
+}
+
+html[data-env="day"] .hero-section .text-gradient {
+  text-shadow: none;
+  filter: drop-shadow(0 1px 2px rgb(6 14 34 / 80%)) drop-shadow(0 2px 6px rgb(6 14 34 / 45%));
+}
+
+/* Phase 2: shared scroll clock defaults (written by lib/journey.ts). */
+.portfolio-home {
+  --journey: 0;
+  --chapter-p: 0;
+}
+
+/* ── Phase 3a: sky events (clouds, paper plane, shooting star) ─────────────── */
+.sky-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  /* Clouds close in at half the artwork's rate, a restrained hint of depth. */
+  transform-origin: var(--cam-origin);
+  scale: calc(1 + var(--cam) * var(--cam-zoom) * 0.5);
+  transition:
+    opacity 850ms var(--ease-in-out),
+    scale 900ms var(--ease-out);
+}
+
+.forest-scenes[data-env="day"] .sky-clouds {
+  opacity: 1;
+}
+
+.sky-clouds__layer {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300'%3E%3Cg fill='white'%3E%3Cg fill-opacity='0.78'%3E%3Cellipse cx='160' cy='120' rx='120' ry='30'/%3E%3Cellipse cx='230' cy='98' rx='70' ry='34'/%3E%3Cellipse cx='105' cy='104' rx='60' ry='26'/%3E%3C/g%3E%3Cg fill-opacity='0.7'%3E%3Cellipse cx='620' cy='80' rx='150' ry='28'/%3E%3Cellipse cx='690' cy='60' rx='80' ry='30'/%3E%3Cellipse cx='560' cy='66' rx='62' ry='24'/%3E%3C/g%3E%3Cg fill-opacity='0.78'%3E%3Cellipse cx='980' cy='170' rx='130' ry='30'/%3E%3Cellipse cx='1040' cy='148' rx='66' ry='32'/%3E%3Cellipse cx='930' cy='154' rx='56' ry='24'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  animation: sky-drift linear infinite;
+  transition: translate 900ms var(--ease-out);
+  will-change: transform;
+}
+
+/* Far clouds are slower and move less with scrolling than near clouds. */
+.sky-clouds__layer--far {
+  top: 2vh;
+  height: 28vh;
+  opacity: 0.85;
+  animation-duration: 420s;
+  translate: calc(var(--journey, 0) * -4vw) 0;
+}
+
+.sky-clouds__layer--near {
+  top: 8vh;
+  height: 36vh;
+  opacity: 1;
+  background-position-x: 25%;
+  animation-duration: 220s;
+  translate: calc(var(--journey, 0) * -12vw) 0;
+}
+
+@keyframes sky-drift {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sky-plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  --plane-w: clamp(120px, 12vw, 200px);
+  filter: drop-shadow(0 4px 6px rgba(20, 40, 80, 0.55)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+  width: var(--plane-w);
+  margin: calc(var(--plane-w) * -0.3) 0 0 calc(var(--plane-w) * -0.5);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.sky-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.sky-star__tail {
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: clamp(300px, 32vw, 560px);
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(174, 211, 255, 0.7), #ffffff);
+  filter: drop-shadow(0 0 6px rgba(170, 207, 255, 0.9));
+}
+
+.sky-star__head {
+  position: absolute;
+  left: -9px;
+  top: -8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 20px 8px rgba(170, 207, 255, 0.95),
+    0 0 52px 18px rgba(150, 190, 255, 0.45);
+}
+
+@media (max-width: 767px) {
+  .sky-clouds__layer--far {
+    display: none;
+  }
+
+  .sky-plane {
+    --plane-w: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-clouds__layer {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ── Phase 3b: constellation, fireflies, dandelion seeds, sunlight ─────────── */
+.sky-constellation {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sky-constellation svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sky-constellation line {
+  stroke: rgba(215, 232, 255, 1);
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 4px rgba(170, 205, 255, 0.9));
+  vector-effect: non-scaling-stroke;
+}
+
+.sky-constellation__star {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 22px 8px rgba(190, 215, 255, 0.95),
+    0 0 48px 16px rgba(170, 200, 255, 0.45);
+}
+
+.sky-fireflies {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-in-out);
+}
+
+.sky-fireflies[data-active="true"] {
+  opacity: 1;
+}
+
+.sky-fireflies[data-active="false"] .sky-firefly {
+  animation-play-state: paused;
+}
+
+.sky-firefly {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fdffd8;
+  box-shadow:
+    0 0 18px 8px rgba(226, 255, 120, 0.95),
+    0 0 46px 20px rgba(200, 255, 100, 0.45);
+  opacity: 0;
+  animation: sky-firefly 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes sky-firefly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  25% {
+    opacity: 0.3;
+    transform: translate3d(calc(var(--dx) * 0.3), calc(var(--dy) * 0.9), 0);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx) * 0.5), calc(var(--dy) * 0.2), 0);
+  }
+  55% {
+    opacity: 0.4;
+    transform: translate3d(calc(var(--dx) * 0.75), calc(var(--dy) * 0.8), 0);
+  }
+  70% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0);
+  }
+}
+
+.sky-seeds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-seed {
+  position: absolute;
+  left: -6vw;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.75)) drop-shadow(0 1px 3px rgba(20, 45, 90, 0.5));
+  opacity: 0;
+  animation: sky-seed 18s ease-in-out 1 both;
+  will-change: transform, opacity;
+}
+
+@keyframes sky-seed {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate3d(calc(var(--sx) * 0.35), calc(var(--sy) * -0.6), 0) rotate(70deg);
+  }
+  65% {
+    transform: translate3d(calc(var(--sx) * 0.65), calc(var(--sy) * 0.2), 0) rotate(150deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx), var(--sy), 0) rotate(260deg);
+  }
+}
+
+/* Warm light that travels across the day scene as you move through the site. */
+.sky-sunlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 850ms var(--ease-in-out);
+}
+
+.forest-scenes[data-env="day"] .sky-sunlight {
+  opacity: 1;
+}
+
+.sky-sunlight::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 80vw;
+  background: linear-gradient(
+    105deg,
+    transparent 15%,
+    rgba(255, 220, 140, 0.72) 45%,
+    rgba(255, 238, 190, 0.88) 55%,
+    transparent 85%
+  );
+  translate: calc(-60vw + var(--journey, 0) * 230vw) 0;
+  transition: translate 900ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-firefly,
+  .sky-seed {
+    animation: none;
+    opacity: 0;
+  }
+
+  .sky-sunlight::before {
+    transition: none;
+  }
+}
+
+/* ── Phase 4: day → golden hour → twilight → night, van light, calm ending ──── */
+.forest-scenes {
+  /* 0 = daylight, 1 = full night. Starts at half-way through the site, done 28% later. */
+  --dusk: clamp(0, calc((var(--journey, 0) - 0.5) / 0.28), 1);
+  --drift: clamp(0, min(var(--journey, 0), calc((1 - var(--journey, 0)) * 9)), 1);
+  /* Daytime softening (subtle). 1 = previous look; lower = softer. Night is not affected. */
+  --day-sunlight-strength: 0.62; /* the warm sun band that travels across the scene */
+  --day-scene-brightness: 0.94; /* the daytime artwork layer only */
+}
+
+.forest-scene-day {
+  filter: brightness(var(--day-scene-brightness, 1));
+}
+
+.forest-scenes[data-env="night"] {
+  --dusk: 1;
+}
+
+/* The real night scene fades in over the day scene (no dark filter, no black frame). */
+.forest-scenes[data-env="day"] .forest-scene-night {
+  opacity: var(--dusk);
+}
+
+.sky-golden,
+.sky-twilight,
+.sky-vanlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.sky-golden {
+  background:
+    radial-gradient(ellipse at 78% 92%, rgba(255, 176, 84, 0.6), transparent 66%),
+    linear-gradient(180deg, transparent 45%, rgba(255, 190, 110, 0.22));
+}
+
+.sky-twilight {
+  background: linear-gradient(
+    180deg,
+    rgba(70, 60, 150, 0.5),
+    rgba(90, 70, 150, 0.2) 55%,
+    transparent
+  );
+}
+
+/* Position is an estimate of the van in the artwork; tune the two percentages if it is off. */
+.sky-vanlight {
+  background: radial-gradient(ellipse 34% 32% at 79% 77%, rgba(255, 226, 160, 0.8), transparent 72%);
+}
+
+.forest-scenes[data-env="night"] .sky-vanlight {
+  background: radial-gradient(ellipse 34% 32% at 79% 77%, rgba(170, 200, 255, 0.65), transparent 72%);
+}
+
+.forest-scenes[data-env="day"] .sky-golden {
+  opacity: clamp(
+    0,
+    min(calc((var(--journey, 0) - 0.2) / 0.2), calc((0.62 - var(--journey, 0)) / 0.2)),
+    1
+  );
+}
+
+.forest-scenes[data-env="day"] .sky-twilight {
+  opacity: clamp(
+    0,
+    min(calc((var(--journey, 0) - 0.42) / 0.14), calc((0.86 - var(--journey, 0)) / 0.14)),
+    1
+  );
+}
+
+/* The van is lit briefly while the Academic Journey is on screen (day: sunlight, night: moonlight). */
+.sky-vanlight {
+  opacity: clamp(
+    0,
+    min(calc((var(--journey, 0) - 0.26) / 0.06), calc((0.5 - var(--journey, 0)) / 0.06)),
+    1
+  );
+}
+
+/* Clouds turn to dim silhouettes and the sun band fades as dusk arrives. */
+.forest-scenes[data-env="day"] .sky-clouds {
+  /* Fully gone by night: the night artwork carries its own clouds, and the denser tiles would read as blobs. */
+  opacity: calc(1 - var(--dusk));
+}
+
+.forest-scenes[data-env="day"] .sky-sunlight {
+  opacity: calc((1 - var(--dusk)) * var(--day-sunlight-strength, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-golden,
+  .sky-twilight,
+  .sky-vanlight {
+    transition: none;
+  }
+}
+
+/* ── Phase 5: upright Tech Stack labels, debug readout ─────────────────────── */
+/* A label must turn exactly opposite to its ring (same duration), or it slowly tilts. */
+.tech-label-inner {
+  animation: orbit-slow-reverse 48s linear infinite;
+}
+
+.tech-label-outer {
+  animation: orbit-slow 70s linear infinite;
+}
+
+html.motion-paused .tech-label-inner,
+html.motion-paused .tech-label-outer {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-orbit-ring,
+  .tech-label-inner,
+  .tech-label-outer {
+    animation: none;
+  }
+}
+
+.sky-debug {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 99998;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font: 12px/1.3 ui-monospace, monospace;
+  pointer-events: none;
+}
+
+/* ── Contact and Closing: the environment settles ──────────────────────────── */
+.arctic-particles {
+  transition: opacity 1.4s var(--ease-in-out);
+}
+
+body[data-active-chapter="contact"] .arctic-particles,
+body[data-active-chapter="outro"] .arctic-particles {
+  opacity: 0.35;
+}
+
+/* Contact keeps a single quiet firefly instead of the full group. */
+.sky-fireflies[data-few="true"] .sky-firefly:nth-child(n + 2) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arctic-particles {
+    transition: none;
+  }
+}
+
+/* ── Refinement: the sun's bright core, and the van's journey ──────────────── */
+.sky-sunlight::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 18vw;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(255, 248, 228, 0.7) 50%,
+    transparent
+  );
+  translate: calc(-40vw + var(--journey, 0) * 260vw) 0;
+  transition: translate 1200ms var(--ease-out);
+}
+
+/*
+ * The van is part of the single background picture, so it cannot move on its own.
+ * The rig below follows the picture exactly (same drift/zoom as the scene layers) and
+ * .van-anchor has the picture's size, so every percentage is a place in the artwork.
+ * --scene-ratio is the picture's width ÷ height; change it if lights land off the van.
+ */
+.van-rig {
+  --scene-ratio: 1.7778;
+  /* 0 = resting, 1 = journey under way (rises as About begins, settles before the end). */
+  --run: clamp(
+    0,
+    min(calc((var(--journey, 0) - 0.06) / 0.06), calc((0.66 - var(--journey, 0)) / 0.1)),
+    1
+  );
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  container-type: size;
+  pointer-events: none;
+  transform: translate3d(var(--scene-x), var(--scene-y), 0) scale(1.025);
+  transform-origin: var(--cam-origin);
+  translate: calc(var(--drift, 0) * var(--cam-shift-x)) calc(var(--cam) * -1.2vh);
+  scale: calc(1 + var(--cam) * var(--cam-zoom));
+  transition:
+    scale 900ms var(--ease-out),
+    translate 900ms var(--ease-out);
+}
+
+.van-anchor {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: max(100cqw, calc(100cqh * var(--scene-ratio)));
+  height: max(100cqh, calc(100cqw / var(--scene-ratio)));
+  transform: translate(-50%, -52%);
+}
+
+@media (max-width: 767px) {
+  .van-anchor {
+    left: 72%;
+    top: 50%;
+    transform: translate(-72%, -50%);
+  }
+}
+
+.van-halo,
+.van-beam,
+.van-lamp {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+
+.van-halo {
+  left: 74%;
+  top: calc(75.5% + var(--dusk, 0) * 3%);
+  width: 48%;
+  aspect-ratio: 1.25;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(255, 210, 130, 0.7), transparent);
+  opacity: calc(var(--run) * 0.5);
+}
+
+.van-lamp {
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 215, 1) 0 14%,
+    rgba(255, 228, 150, 0.6) 38%,
+    transparent 72%
+  );
+  opacity: var(--run);
+}
+
+.van-lamp--l,
+.van-beam--l {
+  left: 67.4%;
+  top: calc(75.6% + var(--dusk, 0) * 3%);
+}
+
+.van-lamp--r,
+.van-beam--r {
+  left: 75%;
+  top: calc(74.8% + var(--dusk, 0) * 3.1%);
+}
+
+/* Beams are only for night; by day the lamps just glint. */
+.van-beam {
+  width: 34%;
+  height: 16%;
+  translate: -100% -50%;
+  transform-origin: 100% 50%;
+  rotate: -8deg;
+  background: radial-gradient(
+    ellipse 100% 50% at 100% 50%,
+    rgba(255, 244, 200, 0.9),
+    rgba(255, 240, 190, 0.45) 45%,
+    transparent 78%
+  );
+  display: none;
+}
+
+/* The right lamp's beam would cross the van's own front, so only the outer lamp casts one. */
+.van-beam--r {
+  display: none !important;
+}
+
+.forest-scenes[data-env="night"] .van-beam {
+  display: block;
+  opacity: calc(var(--run) * 0.95);
+}
+
+.forest-scenes[data-env="night"] .van-halo {
+  background: radial-gradient(closest-side, rgba(170, 200, 255, 0.5), transparent);
+  opacity: calc(var(--run) * 0.45);
+}
+
+/* At night the lamps never go fully out, so the van stays a visible anchor. */
+.forest-scenes[data-env="night"] .van-lamp {
+  opacity: max(var(--run), 0.25);
+}
+
+.van-fx {
+  position: absolute;
+  inset: 0;
+  opacity: var(--run);
+  translate: 0 calc(var(--dusk, 0) * 3%);
+  transition: opacity 700ms var(--ease-out);
+}
+
+.van-dust {
+  position: absolute;
+  width: 3.2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(222, 204, 166, 0.65), transparent 70%);
+  opacity: 0;
+  animation: van-dust 2.8s ease-out infinite;
+  animation-play-state: paused;
+}
+
+.forest-scenes[data-env="night"] .van-dust {
+  background: radial-gradient(circle, rgba(150, 170, 210, 0.45), transparent 70%);
+}
+
+/* Faint light streaks drift past the grass the opposite way to travel: the world moves, the van holds. */
+.van-streak {
+  position: absolute;
+  left: -25%;
+  width: 20%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  opacity: 0;
+  animation: van-streak 3.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.van-rig[data-running="true"] :is(.van-dust, .van-streak) {
+  animation-play-state: running;
+}
+
+@keyframes van-dust {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  20% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(6vw, -2.5vh, 0) scale(2.6);
+  }
+}
+
+@keyframes van-streak {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  15%,
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(650%, 0, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .van-streak--extra,
+  .van-dust:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .van-dust,
+  .van-streak {
+    display: none;
+  }
+
+  .van-halo,
+  .van-beam,
+  .van-lamp,
+  .van-fx {
+    transition: none;
+  }
+}
+
+/* Ignition: when the journey starts the van's lamps flare once, so the start is noticeable. */
+@keyframes van-ignite {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.45;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.van-rig[data-running="true"] :is(.van-lamp, .van-halo) {
+  animation: van-ignite 1.4s var(--ease-out) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .van-rig[data-running="true"] :is(.van-lamp, .van-halo) {
+    animation: none;
+  }
+}
+
+/* ── Cinematic zoom: one camera value for the whole scene ──────────────────── */
+.forest-scenes {
+  /* 0 at Home → 1 at the Closing, eased so the camera starts and ends gently. */
+  --cam: calc(var(--journey, 0) * var(--journey, 0) * (3 - 2 * var(--journey, 0)));
+  /* Final extra scale (the layers already carry a 1.025 margin). Kept small: the artwork is 1672px wide. */
+  --cam-zoom: 0.12;
+  /* The camera closes in on the horizon and the van, not on the middle of the sky. */
+  --cam-origin: 62% 68%;
+  /* Sideways drift of the picture; always smaller than the margin the zoom leaves on that edge. */
+  --cam-shift-x: -2.6vw;
+}
+
+@media (max-width: 767px) {
+  .forest-scenes {
+    --cam-zoom: 0.08;
+    /* A centred origin keeps equal margin on both edges, so the phone crop never opens a gap. */
+    --cam-origin: 50% 70%;
+    --cam-shift-x: -1.2vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forest-scenes .forest-scene-layer,
+  .van-rig,
+  .sky-clouds {
+    scale: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .forest-scenes .forest-scene-layer {
+    transition: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Mobile smoothness (phones, ≤767px). Same look; cheaper to draw and steadier.
+   ══════════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  /* All nine chapters are in the page on a phone. will-change: opacity gave each one its
+     own full-height GPU layer for an opacity that never changes there. */
+  .portfolio-chapter,
+  .portfolio-chapter:not(.is-active) {
+    will-change: auto;
+    transition: none;
+  }
+
+  /* Scroll-driven values are re-written every frame. A 900ms transition on each of them
+     restarted every frame (the picture lagged behind the finger and stuttered when the
+     direction changed). Opacity cross-fades keep their timing; position follows the scroll. */
+  .forest-scenes .forest-scene-layer {
+    transition: opacity 850ms var(--ease-in-out);
+    will-change: opacity, scale, translate;
+  }
+
+  .van-rig {
+    transition: none;
+  }
+
+  .sky-clouds {
+    transition: opacity 850ms var(--ease-in-out);
+  }
+
+  .sky-clouds__layer {
+    transition: none;
+  }
+
+  .sky-sunlight::before,
+  .sky-sunlight::after {
+    transition: none;
+  }
+
+  /* Backdrop blur is re-computed whenever anything behind it moves, and the scene behind
+     moves with every scroll frame. A smaller radius looks the same on a small screen. */
+  .glass,
+  .glass-strong,
+  .pixel-panel {
+    backdrop-filter: blur(9px) saturate(130%);
+  }
+
+  header nav.glass {
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  .pixel-btn,
+  .chapter-tool-button {
+    backdrop-filter: blur(6px);
+  }
+
+  /* Taps respond at once and never turn into a double-tap zoom. */
+  a,
+  button,
+  [role="button"],
+  .hero-card {
+    touch-action: manipulation;
+  }
+}
