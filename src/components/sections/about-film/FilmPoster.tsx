@@ -57,14 +57,15 @@ export function FilmPoster({
     1.02,
   ]);
 
-  // Scene 1: a slanted wipe opens the poster.
+  // Scene 1: a slanted wipe opens the poster (settled after the first 8.5% of the timeline).
   const reveal = useTransform(progress, [0, 0.085], [0, 140]);
   const openMask = useTransform(reveal, (r) => {
     const top = Math.min(100, r);
     const bottom = Math.min(100, Math.max(0, r - 40));
     return `polygon(0% 0%, ${top}% 0%, ${bottom}% 100%, 0% 100%)`;
   });
-  // Scenes 2–5: corners cut in and out as the shot changes.
+  // Scenes 2–5: corners cut in and out as the shot changes (desktop only: it repaints
+  // the photo every frame while scrolling).
   const cut = useTransform(progress, TIMELINE, [0, 0, 0, 13, 3, 10, 0]);
   const cutMask = useTransform(
     cut,
@@ -90,7 +91,7 @@ export function FilmPoster({
         >
           <motion.div
             className="film-poster__cut"
-            style={still ? undefined : { clipPath: cutMask }}
+            style={still || compact ? undefined : { clipPath: cutMask }}
           >
             <motion.div className="film-poster__zoom" style={still ? undefined : { scale: zoom }}>
               {children}
@@ -98,7 +99,9 @@ export function FilmPoster({
             {!still && (
               <>
                 <motion.div aria-hidden className="film-poster__shade" style={{ opacity: shade }} />
-                <motion.div aria-hidden className="film-poster__slash" style={{ x: slashX }} />
+                {!compact && (
+                  <motion.div aria-hidden className="film-poster__slash" style={{ x: slashX }} />
+                )}
               </>
             )}
           </motion.div>
