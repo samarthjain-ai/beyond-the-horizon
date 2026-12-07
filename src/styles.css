@@ -426,7 +426,8 @@
 
 .film-mask__inner {
   display: block;
-  will-change: transform, clip-path;
+  /* clip-path removed from will-change: it is only animated while a line is entering (desktop). */
+  will-change: transform;
 }
 
 .about-film__body {
@@ -445,28 +446,44 @@
   container-type: size;
 }
 
+/* The large drop-shadow FILTER is replaced by a static gradient shadow (::before):
+   a filter on an element whose children change every frame is re-rasterised every frame. */
 .film-poster__rig {
+  position: relative;
+  isolation: isolate;
   width: min(100cqw, 80cqh);
   aspect-ratio: 4 / 5;
-  filter: drop-shadow(0 28px 40px rgb(2 8 28 / 55%));
+  will-change: transform;
+}
+
+.film-poster__rig::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 10% -8% -6%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 62%, rgb(2 8 28 / 48%), transparent 68%);
 }
 
 .film-poster__mask,
-.film-poster__cut,
+.film-poster__cut {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
 .film-poster__zoom {
   position: relative;
   width: 100%;
   height: 100%;
+  transform-origin: 50% 35%;
+  will-change: transform;
 }
 
 .film-poster__cut {
   overflow: hidden;
   border-radius: 1.5rem;
   background: var(--popover);
-}
-
-.film-poster__zoom {
-  transform-origin: 50% 35%;
 }
 
 .film-poster__shade,
@@ -480,10 +497,10 @@
   background: linear-gradient(160deg, transparent 30%, #081235 100%);
 }
 
+/* No blend mode: soft-light forced an offscreen blend pass every frame. */
 .film-poster__slash {
   width: 45%;
-  background: linear-gradient(100deg, transparent, rgb(190 215 255 / 55%), transparent);
-  mix-blend-mode: soft-light;
+  background: linear-gradient(100deg, transparent, rgb(190 215 255 / 26%), transparent);
 }
 
 .about-film__shots {
@@ -609,8 +626,10 @@
   z-index: 2;
 }
 
+/* Moving layers get a stable GPU layer so they are translated, never re-rasterised. */
 .film-atmosphere > div {
   position: absolute;
+  will-change: transform, opacity;
 }
 
 .film-atmosphere__cool {
@@ -635,6 +654,7 @@
 .film-foreground__motes {
   position: absolute;
   inset: -20% 0 -90%;
+  will-change: transform;
 }
 
 .film-foreground__motes--far {
@@ -773,6 +793,179 @@ body[data-previous-chapter="about"] .portfolio-chapter.is-active {
 @media (max-width: 899px) {
   .about-film--still .about-film__body {
     grid-template-rows: auto auto;
+  }
+}
+
+/* ── About: closing beat ("But that's only part of the story...") ───────────
+   Sits in normal flow right after the pinned stage, so it scrolls in naturally. */
+.about-chapter {
+  width: 100%;
+}
+
+.about-ending {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 62svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 4rem 1.5rem 5rem;
+  text-align: center;
+}
+
+/* Soft settle into the next chapter's light: same background colour, very low opacity. */
+.about-ending::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--background) 42%, transparent)
+  );
+}
+
+.about-ending__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: color-mix(in oklab, var(--foreground) 88%, transparent);
+  text-shadow: 0 2px 14px var(--background);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 1.1s var(--ease-out),
+    transform 1.1s var(--ease-out);
+}
+
+.portfolio-home:has(.forest-scenes[data-env="day"]) .about-ending__text {
+  color: #fff;
+  text-shadow:
+    0 1px 3px rgb(2 10 32 / 90%),
+    0 0 20px rgb(2 10 32 / 60%);
+}
+
+.about-ending[data-visible="true"] .about-ending__text {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fixed size: nothing here changes layout, whatever the animation state. */
+.about-ending__guide {
+  position: relative;
+  width: 7rem;
+  height: 6.5rem;
+  color: var(--primary);
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-out) 0.35s;
+}
+
+.about-ending[data-visible="true"] .about-ending__guide {
+  opacity: 1;
+}
+
+.about-ending__arrow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -11px;
+  opacity: 0.6;
+  animation: ending-nudge 3s ease-in-out infinite;
+}
+
+.about-ending__mote {
+  position: absolute;
+  top: 1.7rem;
+  left: var(--x);
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(215 230 255 / 85%) 0 30%, transparent 72%);
+  opacity: 0;
+  animation: ending-drift var(--dur) ease-in-out var(--delay) infinite;
+  will-change: transform, opacity;
+}
+
+/* Nothing runs while it is off screen or the chapter is inactive. */
+.about-ending[data-live="false"] :is(.about-ending__arrow, .about-ending__mote) {
+  animation-play-state: paused;
+}
+
+@keyframes ending-nudge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+    opacity: 0.95;
+  }
+}
+
+@keyframes ending-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), 4.6rem, 0);
+  }
+}
+
+@media (max-width: 899px) {
+  .about-ending {
+    min-height: 50svh;
+    padding-block: 3rem 4rem;
+  }
+
+  /* Phones: three motes instead of five. */
+  .about-ending__mote:nth-of-type(n + 4) {
+    display: none;
+  }
+}
+
+/* Reduced motion / still mode: static arrow, no motes, no reveal transition. */
+.about-ending--still .about-ending__text,
+.about-ending--still .about-ending__guide {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.about-ending--still :is(.about-ending__arrow, .about-ending__mote) {
+  animation: none;
+}
+
+.about-ending--still .about-ending__mote {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-ending__text,
+  .about-ending__guide {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .about-ending__arrow,
+  .about-ending__mote {
+    animation: none;
+  }
+
+  .about-ending__mote {
+    display: none;
   }
 }
 

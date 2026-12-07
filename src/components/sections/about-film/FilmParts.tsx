@@ -2,12 +2,13 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useTransform, type MotionValue } from "framer-motion";
 
 type Range = [number, number];
-type Film = { progress: MotionValue<number>; still: boolean };
+type Film = { progress: MotionValue<number>; still: boolean; compact?: boolean };
 
 /** A line of text that rises out of an overflow-hidden mask. Reverses with the timeline. */
 export function MaskLine({
   progress,
   still,
+  compact = false,
   enter,
   children,
   className = "",
@@ -15,11 +16,12 @@ export function MaskLine({
   const y = useTransform(progress, enter, ["108%", "0%"]);
   const clipPath = useTransform(progress, enter, ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]);
   const opacity = useTransform(progress, enter, [0.2, 1]);
+  // Phones: rise + fade only (the clip-path wipe repaints text every frame).
   return (
     <span className={`film-mask ${className}`}>
       <motion.span
         className="film-mask__inner"
-        style={still ? undefined : { y, clipPath, opacity }}
+        style={still ? undefined : compact ? { y, opacity } : { y, clipPath, opacity }}
       >
         {children}
       </motion.span>
@@ -34,6 +36,7 @@ export function MaskLine({
 export function Shot({
   progress,
   still,
+  compact = false,
   enter,
   exit,
   children,
@@ -46,11 +49,8 @@ export function Shot({
 }) {
   const out: Range = exit ?? [2, 3];
   const opacity = useTransform(progress, [enter - 0.012, enter, out[0], out[1]], [0, 1, 1, 0]);
-  const y = useTransform(progress, out, [0, -36]);
-  // A scroll-driven blur is re-rasterised every frame; keep it light on phones.
-  const maxBlur =
-    typeof window !== "undefined" && window.matchMedia("(max-width: 899px)").matches ? 3 : 7;
-  const filter = useTransform(progress, out, ["blur(0px)", `blur(${maxBlur}px)`]);
+  const y = useTransform(progress, out, [0, compact ? -18 : -36]);
+  // The scroll-driven blur filter was removed: it re-rasterised a whole text block every frame.
   const clipPath = useTransform(progress, out, [
     "inset(0% -10% -10% -10%)",
     "inset(100% -10% -10% -10%)",
@@ -68,7 +68,9 @@ export function Shot({
     }
     const measure = () => {
       const needed = content.offsetHeight;
-      setFit(needed > box.clientHeight && needed > 0 ? box.clientHeight / needed : 1);
+      const next = needed > box.clientHeight && needed > 0 ? box.clientHeight / needed : 1;
+      // Ignore sub-pixel jitter so ResizeObserver never causes needless re-renders.
+      setFit((previous) => (Math.abs(previous - next) < 0.005 ? previous : next));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -81,7 +83,7 @@ export function Shot({
     <motion.div
       ref={outer}
       className={`film-shot ${className}`}
-      style={still ? undefined : { opacity, y, filter, clipPath }}
+      style={still ? undefined : compact ? { opacity, y } : { opacity, y, clipPath }}
     >
       <div ref={inner} className="film-shot__inner" style={{ scale: String(fit) }}>
         {children}
@@ -93,6 +95,7 @@ export function Shot({
 export function DepthCard({
   progress,
   still,
+  compact = false,
   start,
   label,
   value,
@@ -101,16 +104,23 @@ export function DepthCard({
   const rotateY = useTransform(progress, range, [-48, 0]);
   const rotateX = useTransform(progress, range, [18, 0]);
   const scale = useTransform(progress, range, [0.74, 1]);
-  const x = useTransform(progress, range, [70, 0]);
+  const x = useTransform(progress, range, [compact ? 24 : 70, 0]);
   const opacity = useTransform(progress, [start, start + 0.035], [0, 1]);
   const clipPath = useTransform(progress, range, [
     "inset(0 100% 0 0 round 18px)",
     "inset(0 0% 0 0 round 18px)",
   ]);
+  // Phones: slide + fade only, no 3D rotation or clip-path.
   return (
     <motion.div
       className="film-card"
-      style={still ? undefined : { rotateX, rotateY, scale, x, opacity, clipPath }}
+      style={
+        still
+          ? undefined
+          : compact
+            ? { x, opacity }
+            : { rotateX, rotateY, scale, x, opacity, clipPath }
+      }
     >
       <div className="film-card__label">{label}</div>
       <div className="film-card__value">{value}</div>
@@ -121,18 +131,19 @@ export function DepthCard({
 export function SkillPill({
   progress,
   still,
+  compact = false,
   start,
   children,
 }: Film & { start: number; children: ReactNode }) {
   const range: Range = [start, start + 0.04];
-  const y = useTransform(progress, range, [34, 0]);
+  const y = useTransform(progress, range, [compact ? 14 : 34, 0]);
   const rotateX = useTransform(progress, range, [-75, 0]);
   const scale = useTransform(progress, range, [0.6, 1]);
   const opacity = useTransform(progress, range, [0, 1]);
   return (
     <motion.li
       className="film-pill-slot"
-      style={still ? undefined : { y, rotateX, scale, opacity }}
+      style={still ? undefined : compact ? { y, opacity } : { y, rotateX, scale, opacity }}
     >
       <span className="film-pill">{children}</span>
     </motion.li>
